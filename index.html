@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOOM Teacher Planner</title>
+    <style>
+        :root { --primary: #4a90e2; --bg: #f5f7fa; --sidebar: #ffffff; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; display: flex; height: 100vh; background: var(--bg); }
+        
+        /* Sidebar Styling */
+        #sidebar { width: 280px; background: var(--sidebar); border-right: 1px solid #ddd; padding: 20px; display: flex; flex-direction: column; box-shadow: 2px 0 5px rgba(0,0,0,0.05); }
+        h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 20px; text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; }
+        
+        .selector-group { margin-bottom: 15px; }
+        label { display: block; font-size: 0.8rem; font-weight: bold; color: #666; margin-bottom: 5px; text-transform: uppercase; }
+        select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem; cursor: pointer; }
+        
+        #loadBtn { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        #loadBtn:hover { background: #357abd; }
+
+        /* Main Content Area */
+        #main-content { flex-grow: 1; display: flex; flex-direction: column; }
+        #viewer { flex-grow: 1; border: none; background: white; width: 100%; height: 100%; }
+
+        /* Status Indicator */
+        #status { font-size: 0.8rem; color: #888; margin-top: auto; padding: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <h2>BLOOM Hub Planner</h2>
+    
+    <div class="selector-group">
+        <label>Grade Level</label>
+        <select id="levelSelect">
+            <option>Year 6</option>
+            <option>Year 5</option>
+        </select>
+    </div>
+
+    <div class="selector-group">
+        <label>Week Number</label>
+        <select id="weekSelect">
+            <option value="1">Week 1</option>
+            <option value="2">Week 2</option>
+            <option value="3">Week 3</option>
+        </select>
+    </div>
+
+    <div class="selector-group">
+        <label>Lesson</label>
+        <select id="lessonSelect">
+            <option value="A">Lesson A</option>
+            <option value="B">Lesson B</option>
+        </select>
+    </div>
+
+    <button id="loadBtn" onclick="loadLesson()">Load Lesson Plan</button>
+    
+    <div id="status">Ready for class.</div>
+</div>
+
+<div id="main-content">
+    <iframe id="viewer" src="about:blank"></iframe>
+</div>
+
+<script>
+    function loadLesson() {
+        const level = document.getElementById('levelSelect').value;
+        const week = document.getElementById('weekSelect').value;
+        const lesson = document.getElementById('lessonSelect').value;
+        const status = document.getElementById('status');
+        
+        status.innerText = "Fetching " + level + " W" + week + "...";
+        
+        // THE GITHUB MAGIC:
+        // Instead of Google Drive, we link directly to your other files in this repo!
+        // Path logic: /lessons/[Level]/W[Week][Lesson].html
+        const fileName = "lessons/" + level.replace(" ", "") + "/W" + week + lesson + ".html";
+        
+        document.getElementById('viewer').src = fileName;
+        
+        status.innerText = "Loaded: " + level + " Week " + week;
+    }
+</script>
+
+</body>
+</html>
